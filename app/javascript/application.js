@@ -49,10 +49,11 @@ document.addEventListener("turbo:load", () => {
         if (data.Status === "Success") {
           const details = data.PostOffice[0];
 
-          document.getElementById("city").value = details.Name;
+          document.getElementById("city").value = details.District;
+          document.getElementById("address").value = details.Name;
           document.getElementById("state").value = details.State;
           document.getElementById("district").value = details.District;
-          document.getElementById("postoffice").value = details.Name;
+          document.getElementById("postoffice").value = details.BranchType;
         } else {
           alert("Invalid Pincode");
         }

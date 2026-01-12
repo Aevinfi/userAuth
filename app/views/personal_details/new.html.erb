@@ -1,11 +1,91 @@
-<% content_for :title, "New personal detail" %>
+<div class="d-flex justify-content-center align-items-center">
+  <div class="card">
+    <div class="card-body wizard-content">
+      <h4 class="card-title">Personal Details</h4>
 
-<h1 class = "bg-danger text-info">New personal detail</h1>
+      <%= form_with model: @personal_detail,
+                    url: personal_detail_path,
+                    local: true,
+                    class: "tab-wizard wizard-circle" do |f| %>
 
-<%= render "form", personal_detail: @personal_detail %>
+        <!-- STEP 1 -->
+        <h6>Personal Info</h6>
+        <section>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <%= f.label :name, "Full Name" %>
+                <%= f.text_field :name, class: "form-control" %>
+              </div>
+            </div>
 
-<br>
+            <div class="col-md-6">
+              <div class="form-group">
+                <%= f.label :date_of_birth, "Date of Birth" %>
+                <%= f.date_field :date_of_birth, class: "form-control" %>
+              </div>
+            </div>
+          </div>
+        </section>
 
-<div>
-  <%= link_to "Back to personal details", personal_details_path %>
+        <!-- STEP 2 -->
+        <h6>Address</h6>
+        <section>
+          <div class="form-group">
+            <%= f.label :address, "Full Address" %>
+            <%= f.text_area :address, rows: 4, class: "form-control" ,id: "address" %>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <h6>Location</h6>
+        <section>
+          <div class="row">
+            <div class="col-md-3">
+              <div class="form-group">
+                <%= f.label :pincode %>
+                <%= f.text_field :pincode,
+                                 class: "form-control",
+                                 id: "pincode" %>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="form-group">
+                <%= f.label :district %>
+                <%= f.text_field :district,
+                                 class: "form-control",
+                                 id: "district" %>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="form-group">
+                <%= f.label :city %>
+                <%= f.text_field :city,
+                                 class: "form-control",
+                                 id: "city" %>
+              </div>
+            </div>
+
+            <div class="col-md-3">
+              <div class="form-group">
+                <%= f.label :state %>
+                <%= f.text_field :state,
+                                 class: "form-control",
+                                 id: "state" %>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FINAL STEP -->
+        <h6>Finish</h6>
+        <section class="text-center">
+          <%= f.submit "Save Details", class: "btn btn-primary px-4" %>
+        </section>
+
+      <% end %>
+    </div>
+  </div>
 </div>

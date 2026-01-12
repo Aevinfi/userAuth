@@ -1,10 +1,30 @@
-<p style="color: green"><%= notice %></p>
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Personal Details</h5>
+    </div>
 
-<%= render @personal_detail %>
+    <div class="card-body">
+      <p><strong>Name:</strong> <%= @personal_detail.name %></p>
+      <p><strong>Date of Birth:</strong> <%= @personal_detail.date_of_birth %></p>
+      <p><strong>Address:</strong> <%= @personal_detail.address %></p>
+      <p><strong>Pincode:</strong> <%= @personal_detail.pincode %></p>
+      <p><strong>District:</strong> <%= @personal_detail.district %></p>
+      <p><strong>City:</strong> <%= @personal_detail.city %></p>
+      <p><strong>State:</strong> <%= @personal_detail.state %></p>
+    </div>
 
-<div>
-  <%= link_to "Edit this personal detail", edit_personal_detail_path(@personal_detail) %> |
-  <%= link_to "Back to personal details", personal_details_path %>
+    <div class="card-footer d-flex justify-content-between">
+      <%= link_to "Edit",
+          edit_personal_detail_path,
+          class: "btn btn-warning" %>
 
-  <%= button_to "Destroy this personal detail", @personal_detail, method: :delete %>
+      <%= button_to "Delete",
+          personal_detail_path, 
+          method: :delete,
+          data: { confirm: "Are you sure you want to delete your personal details?" },
+          class: "btn btn-danger" 
+      %>
+    </div>
+  </div>
 </div>

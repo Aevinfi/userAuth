@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  resources :personal_details
+  resource :personal_detail
 
   root "sessions#new"
 

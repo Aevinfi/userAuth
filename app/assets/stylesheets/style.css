@@ -7296,7 +7296,8 @@ html[dir="ltr"] body .p-l-0 {
  ============================================================== */
 #main-wrapper {
   width: 100%;
-  overflow: hidden; }
+  height: 100%; 
+}
 
 .page-wrapper {
   background: #f2f4f5;
