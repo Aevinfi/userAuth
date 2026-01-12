@@ -1,0 +1,80 @@
+
+<div class="main-wrapper">
+
+  <!-- Auth Wrapper -->
+  <div class="auth-wrapper d-flex no-block justify-content-center align-items-center"
+       style="background:url(<%= asset_path('big/auth-bg.jpg') %>) no-repeat center center;">
+
+    <div class="auth-box">
+      <div>
+
+        <!-- Logo -->
+        <div class="logo text-center">
+          <span class="db">
+            <%= image_tag "logo-icon.png", alt: "logo" %>
+          </span>
+          <h5 class="font-medium m-b-20">Sign Up to Admin</h5>
+        </div>
+
+        <!-- Error messages -->
+        <% if @user.errors.any? %>
+          <div class="alert alert-danger">
+            <ul class="mb-0">
+              <% @user.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <!-- Rails Form -->
+        <%= form_with model: @user, url: signup_path, local: true,
+              class: "form-horizontal m-t-20" do |f| %>
+
+          <div class="form-group row">
+            <div class="col-12">
+              <%= f.email_field :email,
+                    class: "form-control form-control-lg",
+                    placeholder: "Email",
+                    required: true %>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-12">
+              <%= f.password_field :password,
+                    class: "form-control form-control-lg",
+                    placeholder: "Password",
+                    required: true %>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div class="col-12">
+              <%= f.password_field :password_confirmation,
+                    class: "form-control form-control-lg",
+                    placeholder: "Confirm Password",
+                    required: true %>
+            </div>
+          </div>
+
+          <div class="form-group text-center">
+            <div class="col-xs-12 p-b-20">
+              <%= f.submit "SIGN UP", class: "btn btn-block btn-lg btn-info" %>
+            </div>
+          </div>
+
+          <div class="form-group m-b-0 m-t-10">
+            <div class="col-sm-12 text-center">
+              Already have an account?
+              <%= link_to "Sign In", login_path, class: "text-info m-l-5" %>
+            </div>
+          </div>
+
+        <% end %>
+
+      </div>
+    </div>
+  </div>
+</div>
+

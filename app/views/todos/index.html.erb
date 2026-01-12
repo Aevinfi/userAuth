@@ -1,0 +1,62 @@
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-body">
+
+        <div class="todo-app">
+          <h1 class="title">My Todos</h1>
+
+              <% if @todo&.errors&.any? %>
+                <div class="error-box">
+                      <ul>
+                        <% @todo.errors.full_messages.each do |msg| %>
+                          <li><%= msg %></li>
+                        <% end %>
+                      </ul>
+                </div>
+              <% end %>
+
+          <%= form_with model: @todo,
+                local: true,
+                data: { turbo: false },
+                class: "todo-form" do |f| %>
+            <%= f.text_field :title,
+                  placeholder: "Add a new todo…" %>
+
+            <%= f.submit "Add" %>
+          <% end %>
+
+          <div class="todo-list">
+            <% @todos.each do |todo| %>
+              <% next unless todo.persisted? %>
+
+              <div class="todo-item <%= 'completed' if todo.completed %>">
+
+                <%= form_with url: toggle_todo_path(todo),
+                      method: :patch,
+                      local: true,
+                      data: { turbo: false } do %>
+
+                  <%= check_box_tag :completed,
+                        1,
+                        todo.completed,
+                        onchange: "this.form.submit();" %>
+                <% end %>
+
+                <span class="todo-title"><%= todo.title %></span>
+
+                <%= button_to "✕",
+                      todo_path(todo),
+                      method: :delete,
+                      data: { turbo: false },
+                      class: "delete-btn",
+                      form: { class: "delete-form" } %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

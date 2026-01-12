@@ -1,0 +1,79 @@
+<div class="main-wrapper">
+
+  <!-- Auth Wrapper -->
+  <div class="auth-wrapper d-flex no-block justify-content-center align-items-center"
+       style="background:url(<%= asset_path('big/auth-bg.jpg') %>) no-repeat center center;">
+
+    <div class="auth-box">
+
+      <!-- Login Form -->
+      <div class="logo text-center">
+        <span class="db">
+          <img src="<%= asset_path('logo-icon.png') %>" alt="logo" />
+        </span>
+        <h5 class="font-medium m-b-20">Sign In</h5>
+      </div>
+
+      <!-- Flash Message -->
+      <turbo-frame id="flash">
+        <% if flash[:alert].present? %>
+          <div class="alert alert-danger text-center">
+            <%= flash[:alert] %>
+          </div>
+        <% end %>
+      </turbo-frame>
+
+      <!-- Rails Form -->
+      <div class="row">
+        <div class="col-12">
+          <%= form_with url: login_path, local: true,data: { turbo: false },class: "form-horizontal m-t-20" do %>
+
+            <!-- Email -->
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <span class="input-group-text">
+                  <i class="ti-user"></i>
+                </span>
+              </div>
+              <%= email_field_tag :email, params[:email],
+                    class: "form-control form-control-lg",
+                    placeholder: "Email",
+                    required: true %>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group mb-3">
+              <div class="input-group-prepend">
+                <span class="input-group-text">
+                  <i class="ti-pencil"></i>
+                </span>
+              </div>
+              <%= password_field_tag :password, nil,
+                    class: "form-control form-control-lg",
+                    placeholder: "Password",
+                    required: true %>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-group text-center">
+              <div class="col-12 p-b-20">
+                <%= submit_tag "Log In", data: { turbo: false },
+                      class: "btn btn-block btn-lg btn-info" %>
+              </div>
+            </div>
+
+            <!-- Signup -->
+            <div class="form-group m-b-0 m-t-10">
+              <div class="col-sm-12 text-center">
+                Don't have an account?
+                <%= link_to "Sign Up", signup_path, class: "text-info m-l-5" %>
+              </div>
+            </div>
+
+          <% end %>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

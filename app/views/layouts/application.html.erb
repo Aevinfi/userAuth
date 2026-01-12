@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "User Auth" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+
+  <body id="main-wrapper"
+         data-theme="light"
+         data-layout="vertical"
+         data-navbarbg="skin6"
+         data-sidebar-type="full"
+         data-sidebar-position="fixed"
+         data-header-position="fixed"
+         data-boxed-layout="full" data-theme="light">
+
+    <div class="flash-container" data-turbo="true">
+      <% flash.each do |type, message| %>
+        <div class="flash <%= type %>"><%= message %></div>
+      <% end %>
+    </div>
+    <div>
+      <% if logged_in? %>
+        <%= render "shared/header" %>
+        <%= render "shared/sidebar" %>
+      <% end %>
+    
+      <main>
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+
+</html>

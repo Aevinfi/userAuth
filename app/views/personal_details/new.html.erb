@@ -1,0 +1,11 @@
+<% content_for :title, "New personal detail" %>
+
+<h1 class = "bg-danger text-info">New personal detail</h1>
+
+<%= render "form", personal_detail: @personal_detail %>
+
+<br>
+
+<div>
+  <%= link_to "Back to personal details", personal_details_path %>
+</div>
